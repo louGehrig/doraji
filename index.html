@@ -607,7 +607,7 @@ function cellHTML(cell, r, c, mode){
       syl = lyr.shift()||'';
       const k = picks[tok.b];
       if(mode==='zoom'){
-        const c2 = 'slot'+(k?'':' empty')+(sel===tok.b?' sel':'')+(badAt(tok.b)?' bad':'');
+        const c2 = 'slot'+(k?'':' empty')+(sel===tok.b?' sel':'');  // 평가 중이라 학생 화면엔 '음 건너뜀' 표시를 하지 않음(교사 화면에서 확인)
         const lab = '빈칸 '+(tok.b+1)+', 가사 '+SYL[tok.b]+', '+(k?BY[k].hg:'비어 있음');
         inner = '<button type="button" class="'+c2+'" data-b="'+tok.b+'" aria-label="'+esc(lab)+'">'+(k?noteHTML(k):'')+'</button>';
       }else{
@@ -671,16 +671,13 @@ function renderSide(){
     el.classList.toggle('far', !!(p && Math.abs(BY[p].i-BY[k].i)>1));
   });
   const same = isOriginal();
-  const allOk = filled===N && bads.length===0 && !same;
+  const allOk = filled===N && !same;
   document.getElementById('rules').innerHTML =
     '<li><span class="pill '+(filled===N?'ok':'')+'">'+filled+' / '+N+'</span>빈칸 하나에 율명 하나씩, 12칸을 모두 채워요.</li>'+
-    '<li><span class="pill '+(bads.length?'no':(filled?'ok':''))+'">'+(bads.length?'고쳐요':(filled?'좋아요':'대기'))+'</span>같은 음이나 바로 위·아래 음으로만 움직여요.</li>'+
+    '<li><span class="pill">기억</span>같은 음이나 바로 위·아래 음으로만 움직여요.</li>'+
     '<li><span class="pill '+(filled===N?(same?'no':'ok'):'')+'">'+(filled===N?(same?'바꿔요':'좋아요'):'대기')+'</span>원래 도라지타령과 다른 가락으로 바꿔요. (원래 가락 그대로는 제출할 수 없어요)</li>'+
     '<li><span class="pill '+(allOk?'ok':'')+'">'+(allOk?'완성':'—')+'</span>다 채우면 ③에서 전체 노래를 들어 봐요.</li>';
-  document.getElementById('warns').innerHTML = bads.map(b=>{
-    const a=prevNote(b), n=picks[b];
-    return '<div>‘'+SYL[b]+'’ 칸('+(b+1)+'번): '+BY[a].hg+' → '+BY[n].hg+' 은(는) 음을 건너뛰었어요. '+BY[a].hg+'의 바로 위·아래 음으로 바꿔 보세요.</div>';
-  }).join('');
+  document.getElementById('warns').innerHTML = '';  // 학생 화면엔 음 이동 경고를 보여 주지 않음
 }
 function renderResult(){
   const seq = [['저','潢',true],['기','汰',true]].concat(SYL.map((s,b)=>[s,picks[b],false]));
@@ -850,7 +847,7 @@ submitBtn.addEventListener('click',async()=>{
       body:JSON.stringify({p_grade:+grade,p_class:+cls,p_no:n,p_name:who.slice(0,20),
         p_melody:picks.map(k=>BY[k].hg).join(' '),p_all_filled:true,p_step_rule:rule,p_perform:perform})
     });
-    if(res.ok) setMsg(submitMsg, grade+'학년 '+cls+'반 '+n+'번 '+who+' 제출 완료!'+(rule?'':' (음 이동 조건을 다시 확인해 보세요)'),'ok');
+    if(res.ok) setMsg(submitMsg, grade+'학년 '+cls+'반 '+n+'번 '+who+' 제출 완료!','ok');
     else setMsg(submitMsg,'제출하지 못했어요. 선생님께 알려 주세요. (오류 '+res.status+')','no');
   }catch(e){
     setMsg(submitMsg,'제출하지 못했어요. 인터넷 연결을 확인하고, 계속 안 되면 선생님께 알려 주세요.','no');
