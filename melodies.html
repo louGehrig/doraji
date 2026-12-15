@@ -395,7 +395,8 @@ function buildStudents(rows, total){
     const bads=picks.map((_,b)=>badAt(picks,b)?b:-1).filter(b=>b>=0);
     const filled=picks.every(Boolean);
     return {no:n, miss:false, name:r.name, picks, bads, filled, perform:r.perform, at:r.submitted_at,
-      changed:picks.filter((k,b)=>k && k!==ORIGINAL[b]).length};
+      changed:picks.filter((k,b)=>k && k!==ORIGINAL[b]).length,
+      okCells:picks.filter((k,b)=>k && !badAt(picks,b)).length};
   });
 }
 function cardHTML(s){
@@ -404,8 +405,8 @@ function cardHTML(s){
   const perf = PERFORM[s.perform]||s.perform||'';
   return '<article class="stu" id="stu-'+s.no+'" data-no="'+s.no+'">'+
     '<div class="stu-head"><span class="stu-no">'+s.no+'</span><span class="stu-name">'+esc(s.name)+'</span>'+
-    '<span class="badge '+(ok?'ok':'no')+'">'+(ok?'조건 지킴':(s.filled?'음 건너뜀 '+s.bads.length+'곳':'빈칸 있음'))+'</span>'+
-    '<span class="badge">바꾼 칸 '+s.changed+'/12</span>'+
+    '<span class="badge '+(ok?'ok':'no')+'">'+(ok?'조건 지킴':(s.filled?'조건에 맞지 않음 '+s.bads.length+'곳':'빈칸 있음'))+'</span>'+
+    '<span class="badge">조건에 맞음 '+s.okCells+'/12</span>'+
     (perf?'<span class="badge">'+esc(perf)+'</span>':'')+
     (s.at?'<span class="badge">'+when(s.at)+'</span>':'')+
     '<button class="btn play no-print" type="button" data-no="'+s.no+'"><span class="lbl">▶ 듣기</span></button></div>'+
