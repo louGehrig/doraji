@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>나만의 도라지타령</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Gowun+Dodum&family=Noto+Serif+KR:wght@600&family=Noto+Serif+TC:wght@600&display=swap">
+<style>
+/* Layout: 한지 위에 놓인 정간보. 위에서부터 ①율명 듣기 → ②마지막 줄 바꾸기 → ③전체 노래 → 가사 순서로 읽는 한 장짜리 활동지. */
+:root{
+  --bg:#E9ECE5;          /* 한지 */
+  --sheet:#F7F7F2;       /* 정간보 종이 */
+  --ink:#1E2326;         /* 먹 */
+  --muted:#5B645F;
+  --line:#8E978F;
+  --line-soft:#C9CEC6;
+  --accent:#2C4A7A;      /* 쪽빛 */
+  --accent-ink:#FFFFFF;
+  --bamboo:#EBCB8B;
+  --bamboo-edge:#C9A65A;
+  --band:#B0646B;
+  --hole-open:#FFFFFF;    /* 운지 그림은 테마와 관계없이 교과서처럼 ○ 흰색, ● 검정 */
+  --hole-shut:#1E2326;
+  --finger-bg:#F1EFE6;
+  --submit:#B4470F;      /* 진한 주황 */
+  --submit-ink:#FFFFFF;
+  --blank:#E7C766;       /* 교과서 빈칸 색(치자) */
+  --blank-soft:#F3E3AE;
+  --now:#BFD3F2;
+  --warn:#A8402C;
+  --warn-bg:#F6DDD5;
+  --ok:#2C7552;
+  --ok-bg:#D7EDE0;
+  --chipL:88%;
+  --chipS:55%;
+  --barL:52%;
+  --shadow:0 1px 0 rgba(30,35,38,.08),0 6px 18px -10px rgba(30,35,38,.35);
+  --f-display:"Gowun Batang","Noto Serif KR",serif;
+  --f-body:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-hanja:"Noto Serif KR","Noto Serif TC","Batang","AppleMyungjo",serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141719;--sheet:#1D2124;--ink:#E7E9E3;--muted:#A2AAA4;--line:#59615C;--line-soft:#353B3E;
+    --accent:#93AEE0;--accent-ink:#10151C;--submit:#E07B39;--submit-ink:#1A0E05;--blank:#B8973A;--blank-soft:#4A3F1E;--now:#2E4A75;
+    --warn:#EE8F7B;--warn-bg:#4A2620;--ok:#7CCBA2;--ok-bg:#1E3A2C;--chipL:26%;--chipS:38%;--barL:62%;
+    --shadow:0 1px 0 rgba(0,0,0,.4),0 6px 18px -10px rgba(0,0,0,.8);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141719;--sheet:#1D2124;--ink:#E7E9E3;--muted:#A2AAA4;--line:#59615C;--line-soft:#353B3E;
+  --accent:#93AEE0;--accent-ink:#10151C;--submit:#E07B39;--submit-ink:#1A0E05;--blank:#B8973A;--blank-soft:#4A3F1E;--now:#2E4A75;
+  --warn:#EE8F7B;--warn-bg:#4A2620;--ok:#7CCBA2;--ok-bg:#1E3A2C;--chipL:26%;--chipS:38%;--barL:62%;
+  --shadow:0 1px 0 rgba(0,0,0,.4),0 6px 18px -10px rgba(0,0,0,.8);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;-webkit-text-size-adjust:100%;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px;display:grid;gap:28px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.25}
+h1{font-size:clamp(28px,5vw,42px)}
+h2{font-size:clamp(21px,3vw,26px)}
+p{margin:0}
+button{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hj{font-family:var(--f-hanja);font-weight:600}
+
+/* header */
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+.eyebrow{font-size:13px;letter-spacing:.08em;color:var(--muted)}
+.lede{color:var(--muted);max-width:60ch;margin-top:6px}
+.title-mark{display:flex;gap:4px}
+.title-mark span{writing-mode:vertical-rl;font-family:var(--f-display);font-size:15px;border:1.5px solid var(--ink);padding:6px 3px;background:var(--sheet)}
+
+/* section card */
+.step{background:var(--sheet);border:1px solid var(--line-soft);border-radius:6px;box-shadow:var(--shadow);padding:22px clamp(16px,3vw,28px);display:grid;gap:16px;min-width:0}
+.step-head{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.step-num{font-family:var(--f-display);color:var(--accent);font-size:15px;border:1.5px solid var(--accent);border-radius:50%;width:30px;height:30px;display:inline-grid;place-items:center;flex:none}
+.step-head p{color:var(--muted);flex-basis:100%}
+
+/* tone buttons (계단) */
+.stairs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end}
+.tone{--h:0;position:relative;display:grid;justify-items:center;gap:2px;padding:10px 4px 8px;border-radius:6px;border:1.5px solid hsl(var(--h) 35% 50% / .55);background:hsl(var(--h) var(--chipS) var(--chipL));cursor:pointer;transition:transform .08s ease;touch-action:manipulation}
+.tone:active,.tone.hit{transform:translateY(2px)}
+.tone .hj{font-size:clamp(24px,4vw,34px);line-height:1.1}
+.tone .hg{font-size:clamp(15px,2.2vw,19px);font-weight:700}
+.tone .sm{font-size:11px;color:var(--muted);min-height:1.3em}
+.tone .key{position:absolute;top:4px;left:6px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tone .bar{width:60%;border-radius:3px;background:hsl(var(--h) 60% var(--barL));margin-bottom:4px}
+.tone.high{border-style:dashed}
+.tone.far{opacity:.38}
+.tone.far::after{content:"멀어요";position:absolute;bottom:-18px;font-size:11px;color:var(--muted)}
+.fingers{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;padding:6px 0;border-radius:6px;background:var(--finger-bg)}
+.finger .cap{color:#5B645F}
+.finger.hit{background:#BFD3F2}
+.finger{display:grid;justify-items:center;gap:2px;padding:4px 0 2px;border-radius:6px;transition:background .15s}
+.finger svg{width:100%;max-width:62px;height:auto;display:block}
+.finger .cap{font-size:11px;color:var(--muted);min-height:1.3em}
+.tube{fill:var(--bamboo);stroke:var(--bamboo-edge);stroke-width:1}
+.band{fill:var(--band)}
+.h-open{fill:var(--hole-open);stroke:var(--hole-shut);stroke-width:1.4}
+.h-shut{fill:var(--hole-shut);stroke:var(--hole-shut);stroke-width:1.4}
+.finger-legend circle{stroke:var(--ink)}
+.finger-legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--muted)}
+.finger-legend span{display:inline-flex;align-items:center;gap:5px}
+@media (max-width:520px){.fingers{gap:4px}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted)}
+
+/* 정간보 공통 */
+.jgb{display:flex;flex-direction:row-reverse;gap:0;background:var(--sheet);border:2px solid var(--ink);width:max-content}
+.haeng{display:flex;flex-direction:column;border-left:1.5px solid var(--ink)}
+.haeng:last-child{border-left:0}
+.haeng-no{font-size:12px;text-align:center;color:var(--muted);border-bottom:1.5px solid var(--ink);padding:2px 0;font-variant-numeric:tabular-nums}
+.haeng.mine .haeng-no{background:var(--blank-soft);color:var(--ink)}
+.jg{display:flex;flex-direction:row-reverse;border-bottom:1px solid var(--line);height:var(--cellH,50px)}
+.jg.gak{border-bottom:2.5px solid var(--ink)}
+.jg:last-child{border-bottom:0}
+.jg.now{background:var(--now)}
+.jg .nt,.jg .ly{display:flex;flex-direction:column}
+.jg .nt{width:var(--ntW,54px)}
+.jg .ly{width:var(--lyW,24px);border-right:1px dotted var(--line);color:var(--accent);font-weight:700;font-size:var(--lyF,13px)}
+.sub{flex:1;display:flex;align-items:center;justify-content:center;gap:3px;min-height:0;line-height:1}
+.nt .sub .hj{font-size:var(--hjF,17px)}
+.nt .sub .hg{font-size:10px;color:var(--muted)}
+.nt.one .sub{flex-direction:column;gap:2px}
+.nt.one .sub .hj{font-size:var(--hjF1,21px)}
+.tie{color:var(--muted);font-size:14px}
+.rest{font-size:var(--hjF1,20px);color:var(--muted)}
+.qm{display:inline-grid;place-items:center;background:var(--blank);color:var(--ink);border-radius:4px;min-width:1.4em;height:1.3em;font-size:13px;font-weight:700}
+.sub.bl{background:var(--blank-soft)}
+
+.score-scroll{overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.score-scroll .jgb{margin-left:auto}
+
+/* ② 확대된 마지막 줄 */
+.compose{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:24px;align-items:start}
+.zoom-wrap{display:grid;gap:8px;justify-items:end}
+.zoom-legend{font-size:13px;color:var(--muted);display:flex;gap:14px;width:100%;justify-content:space-between}
+.zoom{--cellH:92px;--ntW:78px;--lyW:30px;--lyF:17px;--hjF:22px;--hjF1:30px}
+.zoom .haeng-no{font-size:13px}
+.zoom .nt .sub .hg{font-size:12px}
+.slot{all:unset;box-sizing:border-box;cursor:pointer;width:calc(100% - 8px);height:calc(100% - 6px);margin:3px 4px;border-radius:6px;background:var(--blank);display:flex;align-items:center;justify-content:center;gap:4px;line-height:1;border:2px solid transparent;transition:box-shadow .1s}
+.slot .hj{font-size:var(--hjF,22px)}
+.nt.one .slot{flex-direction:column}
+.nt.one .slot .hj{font-size:var(--hjF1,30px)}
+.slot .hg{font-size:12px}
+.slot.empty{background:var(--blank-soft);border:2px dashed var(--blank)}
+.slot.empty::before{content:"?";font-size:18px;color:var(--muted)}
+.slot.sel{border:2.5px solid var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
+.slot.bad{border-color:var(--warn);background:var(--warn-bg)}
+.slot:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.side{display:grid;gap:16px;min-width:0}
+.palette-wrap{display:grid;gap:8px}
+.palette-wrap .stairs{gap:6px}
+.palette-wrap .tone .hj{font-size:clamp(22px,3vw,28px)}
+.selinfo{font-size:15px}
+.selinfo b{color:var(--accent)}
+.rules{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+.rules li{display:flex;gap:8px;align-items:flex-start}
+.pill{flex:none;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;margin-top:2px;background:var(--line-soft);color:var(--muted)}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}
+.pill.no{background:var(--warn-bg);color:var(--warn)}
+.warns{display:grid;gap:4px;font-size:14px;color:var(--warn)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:700;display:inline-flex;align-items:center;gap:8px;touch-action:manipulation}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.quiet{border-color:var(--line);color:var(--muted);font-weight:400}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--sheet)}
+.btn .ic{width:0;height:0;border-left:10px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.btn.playing .ic{border:0;width:10px;height:10px;background:currentColor}
+
+/* 결과 카드 */
+.result{border-top:1px dashed var(--line);padding-top:16px;display:grid;gap:12px}
+.result-head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.name-field{display:flex;align-items:center;gap:8px;font-size:14px}
+.name-field input{font:inherit;padding:6px 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:10em}
+.line-out{display:flex;flex-wrap:wrap;gap:6px}
+.syl{display:grid;justify-items:center;gap:2px;min-width:44px;padding:6px 4px;border-radius:6px;background:var(--bg);border:1px solid var(--line-soft)}
+.syl .w{font-family:var(--f-display);font-size:22px}
+.syl .n{font-size:14px;font-weight:700;color:var(--accent)}
+.syl .n .hj{font-size:13px;color:var(--muted);margin-left:2px}
+.syl.given{opacity:.65}
+.syl.miss .n{color:var(--muted)}
+.copy-note{font-size:13px;color:var(--muted)}
+
+.me-fields{display:grid;grid-template-columns:repeat(3,minmax(0,8em)) minmax(0,14em);gap:10px 14px}
+.me-fields label{display:grid;gap:4px;font-size:14px;font-weight:700;color:var(--muted)}
+.me-fields select,.me-fields input{font:inherit;font-size:17px;padding:8px 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%;min-width:0}
+.me-tag{font-size:14px;color:var(--muted)}
+.load-row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.submit-help.left{text-align:left;margin-top:-6px}
+.perform{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.perform legend{float:left;font-weight:700;font-size:14px;margin-right:6px}
+.perform label{display:inline-flex;gap:6px;align-items:center;font-size:15px;cursor:pointer}
+.perform input{accent-color:var(--accent);width:18px;height:18px}
+.submit-box{display:grid;gap:10px;padding-top:4px}
+.submit-row{display:flex;flex-wrap:wrap-reverse;gap:8px 14px;align-items:center;justify-content:flex-end}
+.submit-row .submit-msg{flex:1 1 14em;text-align:right}
+.btn.submit{background:var(--submit);border-color:var(--submit);color:var(--submit-ink);font-size:17px;padding:11px 26px;box-shadow:0 2px 0 color-mix(in srgb,var(--submit) 60%,#000)}
+.btn.submit:hover{filter:brightness(1.08)}
+.btn.submit:active{transform:translateY(1px)}
+.submit-msg{font-size:14px;font-weight:700;margin:0}
+.submit-msg.ok{color:var(--ok)}
+.submit-msg.no{color:var(--warn)}
+.submit-help{font-size:13px;color:var(--muted);text-align:right}
+.foot a{color:var(--accent)}
+@media (max-width:520px){.me-fields{grid-template-columns:repeat(3,minmax(0,1fr))}.me-fields .wide{grid-column:1/-1}}
+.btn:disabled{opacity:.5;cursor:default}
+/* ③ 전체 */
+.player{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.tempo{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.tempo input{width:140px;accent-color:var(--accent)}
+.tempo output{font-variant-numeric:tabular-nums;color:var(--ink);min-width:2.5em}
+.full{--cellH:46px}
+.status-line{font-size:14px;color:var(--muted)}
+
+/* 가사 */
+.lyrics{display:grid;gap:4px;counter-reset:ln;margin:0;padding:0;list-style:none}
+.lyrics li{display:grid;grid-template-columns:2.2em 1fr;align-items:baseline;font-family:var(--f-display);font-size:clamp(18px,2.6vw,22px)}
+.lyrics li::before{counter-increment:ln;content:counter(ln);font-family:var(--f-body);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.lyrics li.mine{background:var(--blank-soft);border-radius:4px}
+.lyrics li .tag{font-family:var(--f-body);font-size:12px;color:var(--muted);margin-left:8px}
+.lyr-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.note-box{font-size:14px;color:var(--muted);display:grid;gap:6px}
+.note-box b{color:var(--ink)}
+.foot{font-size:13px;color:var(--muted)}
+
+@media (max-width:820px){
+  .compose{grid-template-columns:minmax(0,1fr)}
+  .zoom-wrap{justify-items:center}
+  .palette-wrap{position:sticky;bottom:0;background:var(--sheet);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line-soft);z-index:5}
+  .lyr-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .stairs{gap:4px}
+  .tone{padding:8px 2px 6px}
+  .tone .sm{display:none}
+  .tone .key{display:none}
+  .zoom{--cellH:80px;--ntW:58px;--lyW:24px;--lyF:15px;--hjF:18px;--hjF1:26px}
+  .zoom .nt .sub .hg,.slot .hg{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow">음악 창작 수행평가 · 경기민요 · 세마치장단</div>
+      <h1>나만의 도라지타령</h1>
+      <p class="lede">단소 소리로 율명을 익히고, 도라지타령의 마지막 줄 가락을 내 마음대로 바꿔 봅시다. 다 만들면 전체 노래를 들어 보고, 단소로 불거나 노래로 불러 봅니다.</p>
+    </div>
+    <div class="title-mark" aria-hidden="true"><span>도라지</span><span>타령</span></div>
+  </header>
+
+  <!-- ① 율명 듣기 -->
+  <section class="step me" aria-labelledby="s0">
+    <div class="step-head">
+      <span class="step-num">0</span><h2 id="s0">내 정보</h2>
+      <p>처음에 학년, 반, 번호, 이름을 적어요. 제출할 때 선생님께 이 정보가 함께 갑니다.</p>
+    </div>
+    <div class="me-fields">
+      <label for="grade">학년<select id="grade"><option value="">선택</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+      <label for="cls">반<select id="cls"><option value="">선택</option></select></label>
+      <label for="no">번호<input id="no" type="number" inputmode="numeric" min="1" max="40" placeholder="3" autocomplete="off"></label>
+      <label for="who" class="wide">이름<input id="who" type="text" maxlength="20" placeholder="김하늘" autocomplete="off"></label>
+    </div>
+    <div class="load-row">
+      <button class="btn" id="loadBtn" type="button">내가 제출한 가락 불러오기</button>
+      <span class="submit-msg" id="loadMsg" role="status"></span>
+    </div>
+    <p class="submit-help left">컴퓨터를 껐다 켰거나 다른 노트북을 쓸 때, 위 정보를 똑같이 적고 누르면 제출했던 가락이 다시 들어와요.</p>
+  </section>
+
+  <section class="step" aria-labelledby="s1">
+    <div class="step-head">
+      <span class="step-num">1</span><h2 id="s1">율명 소리 듣기</h2>
+      <p>율명을 누르면 단소 소리가 납니다. 왼쪽이 낮은 음, 오른쪽으로 갈수록 높은 음이에요. 키보드 숫자 1~7로도 소리를 낼 수 있어요.</p>
+    </div>
+    <div class="stairs" id="stairs1"></div>
+    <div class="fingers" id="fingers" aria-label="단소 운지법"></div>
+    <div class="finger-legend">
+      <span><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4.5" class="h-open"/></svg> 열기</span>
+      <span><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4.5" class="h-shut"/></svg> 막기</span>
+      <span>대 옆의 점 = 뒷구멍(제1공, 왼손 엄지)</span>
+      <span>앞구멍은 아래부터 제2공(왼손 검지) · 제3공(왼손 중지) · 제4공(오른손 중지) · 제5공</span>
+      <span>청중 · 청임은 중 · 임과 같은 운지로 김을 세게 불어요</span>
+    </div>
+    <div class="legend">
+      <span>중 · 임 · 무 · 청황 · 청태 = 도라지타령의 기본 다섯 음</span>
+      <span>점선 칸(청중 · 청임) = 더 높은 음</span>
+    </div>
+  </section>
+
+  <!-- ② 마지막 줄 바꾸기 -->
+  <section class="step" aria-labelledby="s2">
+    <div class="step-head">
+      <span class="step-num">2</span><h2 id="s2">마지막 줄 가락 바꾸기</h2>
+      <p>노란 빈칸을 누른 뒤 아래 율명을 고르세요. 율명을 고르면 소리가 나고 다음 빈칸으로 넘어갑니다. 가사 “저기 저 산 밑에 도라지가 한들한들”에 맞춰 12칸을 채워요.</p>
+    </div>
+    <div class="compose">
+      <div class="zoom-wrap">
+        <div class="zoom-legend"><span>← 오른쪽 줄부터 위에서 아래로 읽어요</span><span>파란 글자 = 가사</span></div>
+        <div class="score-scroll" style="max-width:100%"><div class="jgb zoom" id="zoom"></div></div>
+      </div>
+      <div class="side">
+        <div class="selinfo" id="selinfo"></div>
+        <div class="palette-wrap">
+          <div class="stairs" id="stairs2"></div>
+        </div>
+        <ul class="rules" id="rules"></ul>
+        <div class="warns" id="warns"></div>
+        <div class="btns">
+          <button class="btn primary" id="playLast" type="button"><span class="ic"></span>마지막 줄 듣기</button>
+          <button class="btn" id="clearOne" type="button">이 칸 지우기</button>
+          <button class="btn quiet" id="fillOrig" type="button">원래 가락 넣어 보기</button>
+          <button class="btn quiet" id="clearAll" type="button">모두 지우기</button>
+        </div>
+      </div>
+    </div>
+    <div class="result">
+      <div class="result-head">
+        <h3>내가 만든 마지막 줄</h3>
+        <span class="me-tag" id="meTag"></span>
+      </div>
+      <div class="line-out" id="lineOut"></div>
+      <div class="submit-box" id="submitBox">
+        <fieldset class="perform">
+          <legend>발표 방법</legend>
+          <label><input type="radio" name="perform" value="단소"> 단소로 연주</label>
+          <label><input type="radio" name="perform" value="노래"> 노래로 부르기</label>
+          <label><input type="radio" name="perform" value="단소+노래"> 둘 다</label>
+        </fieldset>
+        <div class="submit-row">
+          <span class="submit-msg" id="submitMsg" role="status"></span>
+          <button class="btn submit" id="submitBtn" type="button">선생님께 제출하기</button>
+        </div>
+        <p class="submit-help" id="submitHelp"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ③ 전체 노래 -->
+  <section class="step" aria-labelledby="s3">
+    <div class="step-head">
+      <span class="step-num">3</span><h2 id="s3">전체 노래 들어 보기</h2>
+      <p>내가 바꾼 마지막 줄(노란 줄)이 들어간 도라지타령 전체를 들어 봅니다. 가사 없이 가락만 보며 들어요. 연주되는 칸이 파랗게 표시돼요.</p>
+    </div>
+    <div class="player">
+      <button class="btn primary" id="playMine" type="button"><span class="ic"></span>내 도라지타령 듣기</button>
+      <button class="btn" id="playOrig" type="button"><span class="ic"></span>원래 도라지타령 듣기</button>
+      <label class="tempo" for="tempo">빠르기 <input id="tempo" type="range" min="60" max="120" step="2" value="88"><output id="tempoOut">88</output></label>
+    </div>
+    <div class="status-line" id="fullStatus"></div>
+    <div class="score-scroll"><div class="jgb full" id="full"></div></div>
+  </section>
+
+  <!-- 가사 -->
+  <section class="step" aria-labelledby="s4">
+    <div class="step-head">
+      <span class="step-num">4</span><h2 id="s4">가사</h2>
+      <p>정간보 한 줄(행)이 가사 한 줄입니다. 노란 줄이 내가 가락을 바꾼 부분이에요.</p>
+    </div>
+    <div class="lyr-grid">
+      <ol class="lyrics" id="lyrics"></ol>
+      <div class="note-box">
+        <p><b>부르는 방법</b></p>
+        <p>1~4줄은 메기는 소리(앞소리), 5~7줄은 받는 소리(후렴)예요. 세마치장단에 맞춰 “덩 덩 덕 쿵 덕”을 무릎으로 치면서 불러 보세요.</p>
+        <p><b>가락을 바꿀 때 지킬 것</b></p>
+        <p>바로 위·아래 음이나 같은 음으로만 움직이면 노래하기도, 단소로 불기도 쉬워요. 마지막 칸을 <span class="hj">仲</span>(중)으로 끝내면 원래 노래처럼 마무리되는 느낌이 나요.</p>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot">소리는 단소 음색을 흉내 낸 합성음입니다. 소리가 나지 않으면 기기의 무음 모드를 끄고 다시 눌러 보세요. 제출하기 전까지 만든 가락은 이 기기의 브라우저에만 저장됩니다. <a href="teacher.html">선생님 페이지</a></p>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- 율명 ---------- */
+const NOTES = [
+  {k:'仲', hg:'중',   sm:'',       f:415.30, h:4,   key:'1'},
+  {k:'林', hg:'임',   sm:'',       f:466.16, h:32,  key:'2'},
+  {k:'無', hg:'무',   sm:'',       f:554.37, h:140, key:'3'},
+  {k:'潢', hg:'청황', sm:'',       f:622.25, h:200, key:'4'},
+  {k:'汰', hg:'청태', sm:'',       f:698.46, h:265, key:'5'},
+  {k:'㳞', hg:'청중', sm:'높은 중', f:830.61, h:10,  key:'6', high:true},
+  {k:'淋', hg:'청임', sm:'높은 임', f:932.33, h:38,  key:'7', high:true},
+];
+const BY = Object.fromEntries(NOTES.map((n,i)=>[n.k,{...n,i}]));
+
+/* ---------- 도라지타령 정간보 (교과서 56쪽) ----------
+   한 칸 = 1정간, 3정간 = 1장단, 12정간 = 한 줄(행)
+   "潢-汰:심"  → 한 정간을 셋으로 나눔(潢 · 이음 · 汰), 가사는 음이 새로 시작될 때 차례로 붙음
+   "_" = 앞 음을 이어서 냄,  "△" = 쉼 */
+const SRC = [
+  '汰:도 汰:라 汰:지 汰:도 --潢:라 無:지 㳞:백 _ 淋-㳞:도 汰:라 --潢 無:지',
+  '潢-汰:심 汰:심 _ 潢-汰:산 潢-無:천 林仲-:에 林:백 無:도 --林:라 仲:지 _ △',
+  '汰:한 汰:두 _ 汰:뿌 --潢:리 無:만 㳞:캐 _ 淋-㳞:어 汰:도 --潢 無',
+  '潢-汰:대바 汰:구 汰:니 潢-汰:로 潢-無:반 林仲-:실 林:만 無:되 --林:누 仲:나 _ △',
+  '林:에 林-無:헤 仲:요 林:에 林-無:헤 仲:요 無:에 無:헤 --潢 無:야 _ 潢',
+  '汰:어 汰:여 汰:라 汰:난 --潢 無:다 㳞-㳞:지화 㳞:자 淋-㳞:자 汰:좋 --潢 無:다',
+];
+function parseRow(src){
+  return src.split(' ').map(tok=>{
+    const [n,l='']=tok.split(':');
+    return {s: n==='_'?[]:[...n], l:[...l]};
+  });
+}
+const ROW7 = [
+  {s:['潢','-','汰'], l:['저','기']},
+  {s:[{b:0}], l:['저']}, {s:[{b:1}], l:['산']},
+  {s:[{b:2},'-',{b:3}], l:['밑','에']},
+  {s:[{b:4},'-',{b:5}], l:['도','라']},
+  {s:[{b:6},{b:7},'-'], l:['지','가']},
+  {s:[{b:8}], l:['한']}, {s:[{b:9}], l:['들']}, {s:[{b:10}], l:['한']},
+  {s:[{b:11}], l:['들']}, {s:[], l:[]}, {s:['△'], l:[]},
+];
+const SONG = SRC.map(parseRow).concat([ROW7]);
+const ORIGINAL = ['汰','汰','潢','汰','潢','無','林','仲','林','無','林','仲'];
+const SYL = ['저','산','밑','에','도','라','지','가','한','들','한','들'];
+const LYRICS = [
+  '도라지 도라지 백도라지',
+  '심심산천에 백도라지',
+  '한두 뿌리만 캐어도',
+  '대바구니로 반실만 되누나',
+  '에헤요 에헤요 에헤야',
+  '어여라 난다 지화자자 좋다',
+  '저기 저 산 밑에 도라지가 한들한들',
+];
+const N = ORIGINAL.length;
+
+/* ---------- 상태 ---------- */
+const STORE='doraji-mine-v1';
+let picks = Array(N).fill(null);
+let sel = 0;
+let who = '';
+let stuNo = '';
+let grade = '', cls = '', perform = '';
+try{
+  const s = JSON.parse(localStorage.getItem(STORE)||'null');
+  if(s && Array.isArray(s.picks) && s.picks.length===N){
+    picks = s.picks.map(x=>BY[x]?x:null);
+    who = typeof s.who==='string'?s.who:'';
+    stuNo = typeof s.no==='string'?s.no:'';
+    grade = typeof s.grade==='string'?s.grade:'';
+    cls = typeof s.cls==='string'?s.cls:'';
+    perform = typeof s.perform==='string'?s.perform:'';
+  }
+}catch(e){}
+function save(){ try{ localStorage.setItem(STORE, JSON.stringify({picks,who,no:stuNo,grade,cls,perform})); }catch(e){} }
+const firstEmpty = ()=>{ const i=picks.indexOf(null); return i<0?0:i; };
+sel = firstEmpty();
+
+/* ---------- 단소 소리 ---------- */
+let ctx=null, noiseBuf=null;
+function audio(){
+  if(!ctx){
+    const AC = window.AudioContext||window.webkitAudioContext;
+    ctx = new AC();
+    noiseBuf = ctx.createBuffer(1, ctx.sampleRate*2, ctx.sampleRate);
+    const d = noiseBuf.getChannelData(0);
+    for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+  }
+  if(ctx.state==='suspended') ctx.resume();
+  return ctx;
+}
+function danso(out, f, t0, dur, vol=1){
+  const c = ctx;
+  const end = t0+dur;
+  const env = c.createGain();
+  const peak = 0.26*vol;
+  env.gain.setValueAtTime(0.0001, t0);
+  env.gain.setTargetAtTime(peak, t0, 0.018);
+  const relAt = t0+Math.max(0.05, dur-0.06);
+  if(t0+0.1<relAt) env.gain.setTargetAtTime(peak*0.78, t0+0.1, 0.12);
+  env.gain.setTargetAtTime(0.0001, relAt, 0.03);
+
+  const lp = c.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=Math.min(5200, f*5); lp.Q.value=0.4;
+  lp.connect(env); env.connect(out);
+
+  // 비브라토(농음 느낌) — 길게 낼 때만 서서히
+  const lfo = c.createOscillator(); lfo.frequency.value=5.3;
+  const depth = c.createGain(); depth.gain.setValueAtTime(0, t0);
+  if(dur>0.4) depth.gain.linearRampToValueAtTime(f*0.008, t0+Math.min(0.9, dur*0.8));
+  lfo.connect(depth);
+
+  [[1,1],[2,0.2],[3,0.07],[4,0.025]].forEach(([m,a])=>{
+    const o = c.createOscillator(); o.type='sine';
+    o.frequency.setValueAtTime(f*m*0.982, t0);
+    o.frequency.exponentialRampToValueAtTime(f*m, t0+0.06);
+    const dg = c.createGain(); dg.gain.value=m; depth.connect(dg); dg.connect(o.frequency);
+    const g = c.createGain(); g.gain.value=a;
+    o.connect(g); g.connect(lp);
+    o.start(t0); o.stop(end+0.3);
+  });
+  lfo.start(t0); lfo.stop(end+0.3);
+
+  // 입김 소리
+  const ns = c.createBufferSource(); ns.buffer=noiseBuf; ns.loop=true;
+  const bp = c.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=f*2.2; bp.Q.value=0.9;
+  const ng = c.createGain();
+  ng.gain.setValueAtTime(0.0001, t0);
+  ng.gain.linearRampToValueAtTime(0.11*vol, t0+0.02);
+  ng.gain.setTargetAtTime(0.022*vol, t0+0.03, 0.05);
+  ng.gain.setTargetAtTime(0.0001, relAt, 0.03);
+  ns.connect(bp); bp.connect(ng); ng.connect(out);
+  ns.start(t0, Math.random()*1.5); ns.stop(end+0.3);
+}
+function tap(k){
+  if(!BY[k]) return;
+  stopPlay();
+  audio();
+  const m = ctx.createGain(); m.gain.value=0.9; m.connect(ctx.destination);
+  danso(m, BY[k].f, ctx.currentTime+0.01, 0.75);
+  const fg=document.querySelector('.finger[data-k="'+k+'"]');
+  if(fg){ fg.classList.add('hit'); clearTimeout(fg._t); fg._t=setTimeout(()=>fg.classList.remove('hit'),700); }
+}
+
+/* ---------- 연주(순서대로) ---------- */
+function bpm(){ return +document.getElementById('tempo').value; }
+function events(rowIdx, usePicks){
+  const D = 60/bpm();
+  const notes=[], cells=[]; let cur=null, t=0;
+  rowIdx.forEach(r=>SONG[r].forEach((cell,c)=>{
+    cells.push({key:r+'-'+c, t});
+    const toks = cell.s.length?cell.s:['-'];
+    const sd = D/toks.length;
+    toks.forEach(tok=>{
+      let n = tok;
+      if(typeof tok==='object') n = usePicks ? (picks[tok.b]||'△') : ORIGINAL[tok.b];
+      if(n==='-'){ if(cur) cur.end=t+sd; }
+      else if(n==='△'){ cur=null; }
+      else { cur={n,start:t,end:t+sd}; notes.push(cur); }
+      t+=sd;
+    });
+  }));
+  return {notes,cells,total:t};
+}
+let playing=null;
+function stopPlay(){
+  if(!playing) return;
+  try{ playing.master.gain.setTargetAtTime(0, ctx.currentTime, 0.02); }catch(e){}
+  const m = playing.master; setTimeout(()=>{ try{m.disconnect();}catch(e){} }, 200);
+  cancelAnimationFrame(playing.raf);
+  document.querySelectorAll('.jg.now').forEach(e=>e.classList.remove('now'));
+  playing.btn.classList.remove('playing');
+  playing.btn.querySelector('.lbl').textContent = playing.label;
+  playing=null;
+}
+function startPlay(btn, rowIdx, usePicks){
+  const was = playing && playing.btn===btn;
+  stopPlay();
+  if(was) return;
+  audio();
+  const master = ctx.createGain(); master.gain.value=0.9; master.connect(ctx.destination);
+  const ev = events(rowIdx, usePicks);
+  const t0 = ctx.currentTime+0.15;
+  ev.notes.forEach(n=>danso(master, BY[n.n].f, t0+n.start, n.end-n.start));
+  const lblEl = btn.querySelector('.lbl');
+  playing = {btn, master, raf:0, label:lblEl.textContent};
+  btn.classList.add('playing'); lblEl.textContent='멈추기';
+  let last=-1;
+  const tick=()=>{
+    if(!playing) return;
+    const now = ctx.currentTime - t0;
+    if(now > ev.total+0.2){ stopPlay(); return; }
+    let i=-1; for(let j=0;j<ev.cells.length;j++){ if(ev.cells[j].t<=now) i=j; else break; }
+    if(i!==last){
+      document.querySelectorAll('.jg.now').forEach(e=>e.classList.remove('now'));
+      if(i>=0) document.querySelectorAll('[data-cell="'+ev.cells[i].key+'"]').forEach(e=>e.classList.add('now'));
+      last=i;
+    }
+    playing.raf = requestAnimationFrame(tick);
+  };
+  playing.raf = requestAnimationFrame(tick);
+}
+
+/* ---------- 조건 검사 ---------- */
+function isOriginal(){ return picks.every((k,i)=>k===ORIGINAL[i]); }
+function prevNote(b){ return b===0 ? '汰' : picks[b-1]; }
+function badAt(b){
+  const p=prevNote(b), n=picks[b];
+  return !!(p && n && Math.abs(BY[p].i-BY[n].i)>1);
+}
+
+/* ---------- 그리기 ---------- */
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function noteHTML(k){ return '<span class="hj">'+k+'</span><span class="hg">'+BY[k].hg+'</span>'; }
+
+function cellHTML(cell, r, c, mode){
+  const toks = cell.s;
+  const lyr = cell.l.slice();
+  const one = toks.length===1;
+  let nt='', ly='';
+  toks.forEach(tok=>{
+    let inner='', cls='sub', syl='';
+    if(typeof tok==='object'){
+      syl = lyr.shift()||'';
+      const k = picks[tok.b];
+      if(mode==='zoom'){
+        const c2 = 'slot'+(k?'':' empty')+(sel===tok.b?' sel':'')+(badAt(tok.b)?' bad':'');
+        const lab = '빈칸 '+(tok.b+1)+', 가사 '+SYL[tok.b]+', '+(k?BY[k].hg:'비어 있음');
+        inner = '<button type="button" class="'+c2+'" data-b="'+tok.b+'" aria-label="'+esc(lab)+'">'+(k?noteHTML(k):'')+'</button>';
+      }else{
+        cls+=' bl';
+        inner = k?noteHTML(k):'<span class="qm">?</span>';
+      }
+    }else if(tok==='-'){ inner='<span class="tie">–</span>'; }
+    else if(tok==='△'){ inner='<span class="rest">△</span>'; }
+    else { inner=noteHTML(tok); syl = lyr.shift()||''; }
+    nt += '<div class="'+cls+'">'+inner+'</div>';
+    ly += '<div class="sub">'+esc(syl)+'</div>';
+  });
+  const gak = (c%3===2 && c!==11)?' gak':'';
+  // ③ 전체 노래(mode 'full')에서는 가사 칸을 빼고 가락만 보여 줌
+  const lyBox = mode==='full' ? '' : '<div class="ly">'+ly+'</div>';
+  return '<div class="jg'+gak+'" data-cell="'+r+'-'+c+'"><div class="nt'+(one?' one':'')+'">'+nt+'</div>'+lyBox+'</div>';
+}
+
+function renderFull(){
+  let h='';
+  SONG.forEach((row,r)=>{
+    h+='<div class="haeng'+(r===6?' mine':'')+'"><div class="haeng-no">'+(r+1)+'줄</div>';
+    row.forEach((cell,c)=>{ h+=cellHTML(cell,r,c,'full'); });
+    h+='</div>';
+  });
+  document.getElementById('full').innerHTML=h;
+}
+function renderZoom(){
+  let h='';
+  for(let g=0; g<4; g++){
+    h+='<div class="haeng mine"><div class="haeng-no">'+(g+1)+'장단</div>';
+    for(let c=g*3;c<g*3+3;c++){
+      let x = cellHTML(ROW7[c],6,c,'zoom');
+      if(c%3===2) x=x.replace('jg gak','jg');
+      h+=x;
+    }
+    h+='</div>';
+  }
+  document.getElementById('zoom').innerHTML=h;
+}
+function stairsHTML(withKeys){
+  return NOTES.map(n=>{
+    const bar = 8+n.i_lvl*7;
+    return '<button type="button" class="tone'+(n.high?' high':'')+'" data-k="'+n.k+'" style="--h:'+n.h+'" aria-label="'+n.hg+' 소리">'+
+      (withKeys?'<span class="key">'+n.key+'</span>':'')+
+      '<span class="bar" style="height:'+bar+'px"></span>'+
+      '<span class="hj">'+n.k+'</span><span class="hg">'+n.hg+'</span><span class="sm">'+(n.sm||'&nbsp;')+'</span></button>';
+  }).join('');
+}
+NOTES.forEach((n,i)=>n.i_lvl=i);
+
+function renderSide(){
+  const filled = picks.filter(Boolean).length;
+  const bads = picks.map((_,b)=>badAt(b)?b:-1).filter(b=>b>=0);
+  const p = prevNote(sel);
+  document.getElementById('selinfo').innerHTML =
+    '<b>'+(sel+1)+'번 빈칸</b> · 가사 “<b>'+SYL[sel]+'</b>” 자리'+
+    (p?' — 바로 앞 음은 <span class="hj">'+p+'</span>('+BY[p].hg+')예요.':' — 앞 칸을 먼저 채우면 고르기 쉬워요.');
+  document.querySelectorAll('#stairs2 .tone').forEach(el=>{
+    const k=el.dataset.k;
+    el.classList.toggle('far', !!(p && Math.abs(BY[p].i-BY[k].i)>1));
+  });
+  const same = isOriginal();
+  const allOk = filled===N && bads.length===0 && !same;
+  document.getElementById('rules').innerHTML =
+    '<li><span class="pill '+(filled===N?'ok':'')+'">'+filled+' / '+N+'</span>빈칸 하나에 율명 하나씩, 12칸을 모두 채워요.</li>'+
+    '<li><span class="pill '+(bads.length?'no':(filled?'ok':''))+'">'+(bads.length?'고쳐요':(filled?'좋아요':'대기'))+'</span>같은 음이나 바로 위·아래 음으로만 움직여요.</li>'+
+    '<li><span class="pill '+(filled===N?(same?'no':'ok'):'')+'">'+(filled===N?(same?'바꿔요':'좋아요'):'대기')+'</span>원래 도라지타령과 다른 가락으로 바꿔요. (원래 가락 그대로는 제출할 수 없어요)</li>'+
+    '<li><span class="pill '+(allOk?'ok':'')+'">'+(allOk?'완성':'—')+'</span>다 채우면 ③에서 전체 노래를 들어 봐요.</li>';
+  document.getElementById('warns').innerHTML = bads.map(b=>{
+    const a=prevNote(b), n=picks[b];
+    return '<div>‘'+SYL[b]+'’ 칸('+(b+1)+'번): '+BY[a].hg+' → '+BY[n].hg+' 은(는) 음을 건너뛰었어요. '+BY[a].hg+'의 바로 위·아래 음으로 바꿔 보세요.</div>';
+  }).join('');
+}
+function renderResult(){
+  const seq = [['저','潢',true],['기','汰',true]].concat(SYL.map((s,b)=>[s,picks[b],false]));
+  document.getElementById('lineOut').innerHTML = seq.map(([s,k,g])=>
+    '<div class="syl'+(g?' given':'')+(k?'':' miss')+'"><span class="w">'+s+'</span><span class="n">'+(k?BY[k].hg+'<span class="hj">'+k+'</span>':'?')+'</span></div>'
+  ).join('');
+  const missing = picks.filter(x=>!x).length;
+  document.getElementById('fullStatus').textContent = missing
+    ? '마지막 줄에 아직 빈칸이 '+missing+'개 있어요. 빈칸은 쉬고 넘어갑니다.'
+    : (who?who+'의 ':'')+'도라지타령이 완성되었어요.';
+}
+function renderLyrics(){
+  document.getElementById('lyrics').innerHTML = LYRICS.map((l,i)=>
+    '<li'+(i===6?' class="mine"':'')+'><span>'+l+(i===6?'<span class="tag">내가 바꾼 가락</span>':'')+'</span></li>'
+  ).join('');
+}
+function renderAll(){ renderZoom(); renderFull(); renderSide(); renderResult(); }
+
+/* ---------- 조작 ---------- */
+function pick(k){
+  picks[sel]=k; save();
+  tap(k);
+  const next = picks.indexOf(null, sel+1);
+  if(next>=0) sel=next; else if(sel<N-1) sel=sel+1;
+  renderAll();
+  focusSel();
+}
+function focusSel(){
+  const el=document.querySelector('#zoom .slot[data-b="'+sel+'"]');
+  if(el && document.activeElement && document.activeElement.closest && document.activeElement.closest('#zoom')) el.focus();
+}
+
+document.getElementById('stairs1').innerHTML = stairsHTML(true);
+/* 단소 운지 (교과서 운지표 기준) — [제1공(뒤), 제2공, 제3공, 제4공, 제5공], 1 = 막기 */
+const FINGER = {'仲':[1,1,1,1,0],'林':[1,1,1,0,0],'無':[1,1,0,0,0],'潢':[1,0,0,0,0],'汰':[0,0,0,0,0],'㳞':[1,1,1,1,0],'淋':[1,1,1,0,0]};
+function fingerSVG(f){
+  const hole=(x,y,shut)=>'<circle cx="'+x+'" cy="'+y+'" r="4.6" class="'+(shut?'h-shut':'h-open')+'"/>';
+  return '<svg viewBox="0 0 60 176" aria-hidden="true">'+
+    '<rect class="tube" x="25" y="4" width="16" height="168" rx="5"/>'+
+    '<rect class="band" x="25" y="16" width="16" height="7"/><rect class="band" x="25" y="122" width="16" height="7"/><rect class="band" x="25" y="152" width="16" height="7"/>'+
+    hole(33,36,f[4])+hole(33,58,f[3])+hole(33,90,f[2])+hole(33,112,f[1])+hole(10,136,f[0])+'</svg>';
+}
+document.getElementById('fingers').innerHTML = NOTES.map(n=>{
+  const f=FINGER[n.k];
+  const lab=n.hg+' 운지: 뒷구멍 '+(f[0]?'막기':'열기')+', 앞구멍 아래부터 '+f.slice(1).map(x=>x?'막기':'열기').join(' ');
+  return '<div class="finger" data-k="'+n.k+'" role="img" aria-label="'+lab+'">'+fingerSVG(f)+'<span class="cap">'+(n.high?'세게 불기':'&nbsp;')+'</span></div>';
+}).join('');
+document.getElementById('stairs2').innerHTML = stairsHTML(false);
+document.getElementById('stairs1').addEventListener('click',e=>{
+  const b=e.target.closest('.tone'); if(b) tap(b.dataset.k);
+});
+document.getElementById('stairs2').addEventListener('click',e=>{
+  const b=e.target.closest('.tone'); if(b) pick(b.dataset.k);
+});
+document.getElementById('zoom').addEventListener('click',e=>{
+  const s=e.target.closest('.slot'); if(!s) return;
+  sel=+s.dataset.b;
+  if(picks[sel]) tap(picks[sel]);
+  renderAll();
+  const el=document.querySelector('#zoom .slot[data-b="'+sel+'"]'); if(el) el.focus();
+});
+document.getElementById('clearOne').addEventListener('click',()=>{ picks[sel]=null; save(); renderAll(); });
+document.getElementById('fillOrig').addEventListener('click',()=>{ picks=ORIGINAL.slice(); sel=0; save(); renderAll(); });
+const clearAll=document.getElementById('clearAll');
+let armed=0;
+clearAll.addEventListener('click',()=>{
+  if(!armed){ armed=setTimeout(()=>{armed=0;clearAll.textContent='모두 지우기';},3000); clearAll.textContent='한 번 더 누르면 지워져요'; return; }
+  clearTimeout(armed); armed=0; clearAll.textContent='모두 지우기';
+  picks=Array(N).fill(null); sel=0; save(); renderAll();
+});
+
+['playLast','playMine','playOrig'].forEach(id=>{
+  const b=document.getElementById(id);
+  const t=b.lastChild.textContent; b.lastChild.remove();
+  const s=document.createElement('span'); s.className='lbl'; s.textContent=t; b.appendChild(s);
+});
+document.getElementById('playLast').addEventListener('click',e=>startPlay(e.currentTarget,[6],true));
+document.getElementById('playMine').addEventListener('click',e=>startPlay(e.currentTarget,[0,1,2,3,4,5,6],true));
+document.getElementById('playOrig').addEventListener('click',e=>startPlay(e.currentTarget,[0,1,2,3,4,5,6],false));
+const tempo=document.getElementById('tempo');
+tempo.addEventListener('input',()=>{ document.getElementById('tempoOut').textContent=tempo.value; });
+
+const whoEl=document.getElementById('who');
+whoEl.value=who;
+whoEl.addEventListener('input',()=>{ who=whoEl.value.trim(); save(); renderResult(); });
+const noEl=document.getElementById('no');
+noEl.value=stuNo;
+noEl.addEventListener('input',()=>{ stuNo=noEl.value.trim(); save(); renderMe(); });
+const gradeEl=document.getElementById('grade'), clsEl=document.getElementById('cls');
+for(let i=1;i<=15;i++){ const o=document.createElement('option'); o.textContent=i; clsEl.appendChild(o); }
+gradeEl.value=grade; clsEl.value=cls;
+gradeEl.addEventListener('change',()=>{ grade=gradeEl.value; save(); renderMe(); });
+clsEl.addEventListener('change',()=>{ cls=clsEl.value; save(); renderMe(); });
+document.querySelectorAll('input[name="perform"]').forEach(r=>{
+  r.checked = r.value===perform;
+  r.addEventListener('change',()=>{ perform=r.value; save(); });
+});
+function renderMe(){
+  document.getElementById('meTag').textContent = (grade&&cls&&stuNo) ? grade+'학년 '+cls+'반 '+stuNo+'번 '+(who||'') : '맨 위 ‘내 정보’를 먼저 적어 주세요';
+}
+whoEl.addEventListener('input',renderMe);
+renderMe();
+
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('input,textarea')||e.metaKey||e.ctrlKey||e.altKey) return;
+  const n = NOTES.find(x=>x.key===e.key);
+  const inCompose = document.activeElement && document.activeElement.closest && document.activeElement.closest('#zoom,#stairs2,.side');
+  if(n){ e.preventDefault(); inCompose ? pick(n.k) : tap(n.k); return; }
+  if(inCompose && (e.key==='Backspace'||e.key==='Delete')){ e.preventDefault(); picks[sel]=null; save(); renderAll(); focusSel(); }
+  if(inCompose && (e.key==='ArrowDown'||e.key==='ArrowRight'||e.key==='ArrowUp'||e.key==='ArrowLeft')){
+    e.preventDefault();
+    sel = Math.max(0, Math.min(N-1, sel + ((e.key==='ArrowDown'||e.key==='ArrowLeft')?1:-1)));
+    renderAll();
+    const el=document.querySelector('#zoom .slot[data-b="'+sel+'"]'); if(el) el.focus();
+  }
+});
+
+/* ---------- 제출한 가락 불러오기 ---------- */
+const HG2K = Object.fromEntries(NOTES.map(n=>[n.hg,n.k]));
+const loadBtn=document.getElementById('loadBtn'), loadMsg=document.getElementById('loadMsg');
+loadBtn.addEventListener('click',async()=>{
+  const C = window.DORAJI_CONFIG || {};
+  const n=parseInt(stuNo,10);
+  const say=(t,k)=>{ loadMsg.textContent=t; loadMsg.className='submit-msg'+(k?' '+k:''); };
+  if(!grade||!cls||!(n>=1&&n<=40)||!who){ say('학년, 반, 번호, 이름을 모두 적어 주세요.','no'); return; }
+  loadBtn.disabled=true; say('찾는 중…');
+  try{
+    const res=await fetch(C.url+'/rest/v1/rpc/doraji_get',{method:'POST',
+      headers:{'apikey':C.key,'Content-Type':'application/json'},
+      body:JSON.stringify({p_grade:+grade,p_class:+cls,p_no:n,p_name:who})});
+    if(!res.ok){ say('불러오지 못했어요. 선생님께 알려 주세요. (오류 '+res.status+')','no'); return; }
+    const rows=await res.json();
+    const r=Array.isArray(rows)?rows[0]:null;
+    if(!r){ say('제출한 가락을 찾지 못했어요. 학년·반·번호·이름이 제출할 때와 같은지 확인해 주세요.','no'); return; }
+    const ks=String(r.melody).split(' ').map(h=>HG2K[h]||null);
+    if(ks.length!==N||ks.some(k=>!k)){ say('저장된 가락을 읽지 못했어요.','no'); return; }
+    picks=ks; sel=0;
+    if(r.perform){ perform=r.perform; document.querySelectorAll('input[name="perform"]').forEach(x=>{ x.checked=x.value===perform; }); }
+    save(); renderAll();
+    say('제출했던 가락을 불러왔어요. 아래에서 들어 보고 연습해요.','ok');
+  }catch(e){ say('인터넷 연결을 확인하고 다시 눌러 보세요.','no'); }
+  finally{ loadBtn.disabled=false; }
+});
+
+/* ---------- 제출 (Supabase) ---------- */
+const CFG = window.DORAJI_CONFIG || {};
+function setMsg(el, text, kind){ el.textContent=text; el.className='submit-msg'+(kind?' '+kind:''); }
+const submitBtn=document.getElementById('submitBtn'), submitMsg=document.getElementById('submitMsg');
+document.getElementById('submitHelp').textContent='다시 제출하면 새 가락으로 바뀌어요.';
+function needMe(el,text){ setMsg(submitMsg,text,'no'); el.focus(); el.scrollIntoView({block:'center',behavior:'smooth'}); }
+submitBtn.addEventListener('click',async()=>{
+  const n=parseInt(stuNo,10);
+  if(!grade) return needMe(gradeEl,'맨 위에서 학년을 골라 주세요.');
+  if(!cls) return needMe(clsEl,'맨 위에서 반을 골라 주세요.');
+  if(!(n>=1 && n<=40)) return needMe(noEl,'맨 위에 번호를 적어 주세요.');
+  if(!who) return needMe(whoEl,'맨 위에 이름을 적어 주세요.');
+  const left=picks.filter(x=>!x).length;
+  if(left){ setMsg(submitMsg,'빈칸이 '+left+'개 남았어요. 모두 채운 뒤 제출해요.','no'); return; }
+  if(isOriginal()){ setMsg(submitMsg,'원래 도라지타령과 똑같아요. 가락을 내 마음대로 바꾼 뒤 제출해요.','no'); return; }
+  if(!perform){ setMsg(submitMsg,'발표 방법을 골라 주세요.','no'); return; }
+  const rule = !picks.some((_,b)=>badAt(b));
+  submitBtn.disabled=true; setMsg(submitMsg,'보내는 중…');
+  try{
+    const res = await fetch(CFG.url+'/rest/v1/rpc/doraji_submit',{
+      method:'POST',
+      headers:{'apikey':CFG.key,'Content-Type':'application/json'},
+      body:JSON.stringify({p_grade:+grade,p_class:+cls,p_no:n,p_name:who.slice(0,20),
+        p_melody:picks.map(k=>BY[k].hg).join(' '),p_all_filled:true,p_step_rule:rule,p_perform:perform})
+    });
+    if(res.ok) setMsg(submitMsg, grade+'학년 '+cls+'반 '+n+'번 '+who+' 제출 완료!'+(rule?'':' (음 이동 조건을 다시 확인해 보세요)'),'ok');
+    else setMsg(submitMsg,'제출하지 못했어요. 선생님께 알려 주세요. (오류 '+res.status+')','no');
+  }catch(e){
+    setMsg(submitMsg,'제출하지 못했어요. 인터넷 연결을 확인하고, 계속 안 되면 선생님께 알려 주세요.','no');
+  }finally{ submitBtn.disabled=false; }
+});
+
+renderLyrics();
+renderAll();
+})();
+</script>
+</body>
+</html>
