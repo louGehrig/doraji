@@ -82,3 +82,6 @@ grant execute on function public.doraji_list(text,int,int) to anon, authenticate
 --    나중에 바꾸고 싶으면 이 줄만 다시 실행하면 됩니다.
 insert into public.doraji_settings (id, teacher_pw_hash) values (1, public.doraji_hash('여기에-비밀번호'))
 on conflict (id) do update set teacher_pw_hash = excluded.teacher_pw_hash;
+
+-- 7) 사이트가 새 함수를 바로 알아보도록 새로고침
+notify pgrst, 'reload schema';
